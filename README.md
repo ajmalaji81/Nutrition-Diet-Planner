@@ -1,33 +1,42 @@
 # Nutrition Diet Planner
 
-A Streamlit web app that estimates your daily calorie needs and suggests a macronutrient split based on your goal.
+A Django web app where users sign up, calculate daily calorie and macro targets (Mifflin-St Jeor, 30/40/30 split) for their goal, and save their plans.
 
 ## Features
-- BMR calculation (Mifflin-St Jeor equation)
-- TDEE based on activity level
-- Goal adjustment: lose, maintain or gain weight
-- Daily protein / carbs / fat targets in grams
+- Signup, login and logout
+- Create and save nutrition plans per user
+- Dashboard with saved plans; plans are private to their owner
+- Admin panel at `/admin/`
 
-## Getting started
+## Run locally
 ```bash
 pip install -r requirements.txt
-streamlit run app.py
+python manage.py migrate
+python manage.py createsuperuser   # optional, for /admin/
+python manage.py runserver
 ```
+Open http://127.0.0.1:8000. Run tests with `python manage.py test`.
 
-Run the tests with `pytest`.
+## Configuration (environment variables)
+| Variable | Default | Purpose |
+|---|---|---|
+| `DJANGO_SECRET_KEY` | insecure dev key | **Set in production** |
+| `DJANGO_DEBUG` | `1` | Set `0` in production |
+| `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Comma-separated hosts |
 
-## Project structure
+## Structure
 ```
-app.py            # Streamlit UI
-planner.py        # calculation logic
-test_planner.py   # tests
-requirements.txt
+config/          # Django settings and URLs
+plans/           # app: models, forms, views, calculator, tests
+templates/       # HTML templates
+static/          # CSS
+streamlit_demo/  # original Streamlit prototype
 ```
 
 ## Roadmap
-- Meal planner and food database
-- Save plans locally
-- Weekly shopping list
+- Stripe subscriptions (free / paid tiers)
+- Food database and weekly meal plans
+- PostgreSQL and production deployment (Render / Railway)
 
 ## Disclaimer
 Estimates are for general information only and are not medical advice.

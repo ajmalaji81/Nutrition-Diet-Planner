@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}<h1>{{ plan.name }}</h1>
+<div class="card"><h2>{{ plan.calories }} kcal/day</h2>
+<p>BMR {{ plan.bmr }} · TDEE {{ plan.tdee }} · {{ plan.get_goal_display }}</p>
+<div class="macros"><div><b>{{ plan.protein_g }} g</b><br>Protein</div><div><b>{{ plan.carbs_g }} g</b><br>Carbs</div><div><b>{{ plan.fat_g }} g</b><br>Fat</div></div></div>
+<form method="post" action="{% url 'plan_delete' plan.pk %}">{% csrf_token %}<button class="btn danger">Delete</button></form>
+{% endblock %}

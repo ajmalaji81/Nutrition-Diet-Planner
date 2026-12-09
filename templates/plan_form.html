@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block content %}<h1>New plan</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Calculate &amp; save</button></form>{% endblock %}

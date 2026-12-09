@@ -23,9 +23,11 @@ if submitted:
     c2.metric("Carbs", f"{r['carbs']} g")
     c3.metric("Fat", f"{r['fat']} g")
     st.caption(f"BMR {r['bmr']} kcal · TDEE {r['tdee']} kcal")
-    st.bar_chart(pd.DataFrame(
-        {"grams": [r["protein"], r["carbs"], r["fat"]]},
-        index=["Protein", "Carbs", "Fat"],
-    ))
+    st.bar_chart(
+        pd.DataFrame(
+            {"grams": [r["protein"], r["carbs"], r["fat"]]},
+            index=["Protein", "Carbs", "Fat"],
+        )
+    )
 
 st.caption("Estimates only, not medical advice.")

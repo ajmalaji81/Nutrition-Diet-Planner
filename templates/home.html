@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Plan your nutrition</h1>
+<p>Get daily calorie and macro targets for your goal, and save your plans.</p>
+{% if user.is_authenticated %}<a class="btn" href="{% url 'plan_new' %}">Create a plan</a>
+{% else %}<a class="btn" href="{% url 'signup' %}">Get started free</a>{% endif %}
+{% endblock %}
