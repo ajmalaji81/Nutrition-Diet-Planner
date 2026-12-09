@@ -53,3 +53,11 @@ MIT
 1. Push this repo to GitHub (done) and sign in at https://render.com with GitHub.
 2. New → **Blueprint**, select this repo, and click **Apply**. `render.yaml` creates the web service and a free PostgreSQL database.
 3. When the build finishes, open the `onrender.com` URL.
+
+## Deploy on a VPS (Hostinger, DigitalOcean, etc.)
+On an Ubuntu/Debian server, as root:
+```bash
+curl -fsSL https://raw.githubusercontent.com/ajmalaji81/Nutrition-Diet-Planner/main/deploy/setup.sh -o setup.sh
+bash setup.sh            # or: bash setup.sh yourdomain.com
+```
+This installs nginx and gunicorn, creates a systemd service, and serves the app on port 80. Re-run it to update. Settings live in `/etc/nutriplan.env`.

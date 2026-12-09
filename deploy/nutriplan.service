@@ -1,0 +1,14 @@
+[Unit]
+Description=NutriPlan (gunicorn)
+After=network.target
+
+[Service]
+User=nutriplan
+Group=nutriplan
+WorkingDirectory=/opt/nutriplan
+EnvironmentFile=/etc/nutriplan.env
+ExecStart=/opt/nutriplan/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 3
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
