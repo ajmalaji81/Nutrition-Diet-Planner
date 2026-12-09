@@ -62,9 +62,9 @@ bash setup.sh            # or: bash setup.sh yourdomain.com
 ```
 This installs nginx and gunicorn, creates a systemd service, and serves the app on port 80. Re-run it to update. Settings live in `/etc/nutriplan.env`.
 
-## Run with Docker
+## Run with Docker (behind Traefik)
 ```bash
 cp .env.example .env     # then edit DJANGO_SECRET_KEY, DOMAIN and hosts
 docker compose up -d --build
 ```
-Two containers start: `nutrition-diet-planner` (the app) and `nutrition-diet-proxy` (Caddy, ports 80/443, automatic HTTPS for `DOMAIN`). Leave `DOMAIN` unset for plain HTTP on the server IP. The domain's DNS A record must point to the server first, and hostnames cannot contain underscores. Data is kept in the `nutrition-data` volume. Update with `git pull && docker compose up -d --build`.
+The container is named `nutrition-diet-planner`. It publishes no ports: an existing Traefik reverse proxy (entrypoint `websecure`, certificate resolver `letsencrypt`) routes `DOMAIN` to it, via the labels in `docker-compose.yml`. The domain's DNS A record must point to the server, and hostnames cannot contain underscores. Data lives in the `nutrition-data` volume. Update with `git pull && docker compose up -d --build`.

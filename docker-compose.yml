@@ -1,5 +1,7 @@
 name: nutrition-diet-planner
 
+# Routed by the server's existing Traefik (entrypoint "websecure", resolver "letsencrypt").
+# No ports are published; Traefik reaches the container directly.
 services:
   web:
     build: .
@@ -10,30 +12,18 @@ services:
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
       DJANGO_DEBUG: "0"
-      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:?Set DJANGO_ALLOWED_HOSTS in .env}
       DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
-      DJANGO_HTTPS: ${DJANGO_HTTPS:-0}
+      DJANGO_HTTPS: ${DJANGO_HTTPS:-1}
       DJANGO_DB_PATH: /data/db.sqlite3
     volumes:
       - nutrition-data:/data
-
-  proxy:
-    image: caddy:2
-    container_name: nutrition-diet-proxy
-    restart: unless-stopped
-    depends_on:
-      - web
-    ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      DOMAIN: ${DOMAIN:-:80}
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy-data:/data
-      - caddy-config:/config
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.nutrition-diet.rule=Host(`${DOMAIN:?Set DOMAIN in .env}`)
+      - traefik.http.routers.nutrition-diet.entrypoints=websecure
+      - traefik.http.routers.nutrition-diet.tls.certresolver=letsencrypt
+      - traefik.http.services.nutrition-diet.loadbalancer.server.port=8000
 
 volumes:
   nutrition-data:
-  caddy-data:
-  caddy-config:
