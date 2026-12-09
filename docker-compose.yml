@@ -5,8 +5,8 @@ services:
     build: .
     container_name: nutrition-diet-planner
     restart: unless-stopped
-    ports:
-      - "${PORT:-80}:8000"
+    expose:
+      - "8000"
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
       DJANGO_DEBUG: "0"
@@ -17,5 +17,23 @@ services:
     volumes:
       - nutrition-data:/data
 
+  proxy:
+    image: caddy:2
+    container_name: nutrition-diet-proxy
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
 volumes:
   nutrition-data:
+  caddy-data:
+  caddy-config:

@@ -155,6 +155,7 @@ if _csrf:
 if os.environ.get('DJANGO_HTTPS') == '1':
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 if os.environ.get('DJANGO_DB_PATH') and not os.environ.get('DATABASE_URL'):
     DATABASES['default']['NAME'] = os.environ['DJANGO_DB_PATH']

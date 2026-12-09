@@ -1,0 +1,6 @@
+# DOMAIN unset -> plain HTTP on port 80 (works with the server IP).
+# DOMAIN=nutrition-diet.ajmalaji.tech -> automatic HTTPS (Let's Encrypt).
+{$DOMAIN::80} {
+	encode gzip
+	reverse_proxy web:8000
+}

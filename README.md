@@ -64,7 +64,7 @@ This installs nginx and gunicorn, creates a systemd service, and serves the app 
 
 ## Run with Docker
 ```bash
-cp .env.example .env     # then edit DJANGO_SECRET_KEY and hosts
+cp .env.example .env     # then edit DJANGO_SECRET_KEY, DOMAIN and hosts
 docker compose up -d --build
 ```
-The container is named `nutrition-diet-planner` and listens on port 80 (change with `PORT` in `.env`). Data is kept in the `nutrition-data` volume. Update with `git pull && docker compose up -d --build`.
+Two containers start: `nutrition-diet-planner` (the app) and `nutrition-diet-proxy` (Caddy, ports 80/443, automatic HTTPS for `DOMAIN`). Leave `DOMAIN` unset for plain HTTP on the server IP. The domain's DNS A record must point to the server first, and hostnames cannot contain underscores. Data is kept in the `nutrition-data` volume. Update with `git pull && docker compose up -d --build`.
