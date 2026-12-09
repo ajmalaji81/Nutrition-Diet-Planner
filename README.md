@@ -6,7 +6,12 @@ A Django web app where users sign up, calculate daily calorie and macro targets 
 - Signup, login and logout
 - Create and save nutrition plans per user
 - Dashboard with saved plans; plans are private to their owner
-- Admin panel at `/admin/`
+- Food preference (vegan / vegetarian / eggetarian / non-vegetarian) and allergies to avoid (gluten, dairy, egg, peanuts, tree nuts, soy, fish, shellfish)
+- 7-day meal plan (breakfast, lunch, snack, dinner) with portions and calories, protein, carbs, fat and fibre per item, meal and day; a Shuffle button gives a new variation
+- Admin panel at `/admin/` (the food database is editable there)
+
+### Food data
+`plans/data/foods.json` holds about 60 common foods (including Indian staples) with typical per-100 g values. They are approximations from general food-composition knowledge, not lab data, and the file is loaded automatically by a migration (`python manage.py load_foods` refreshes it). Vitamins and minerals are not included yet. To get authoritative data, import from USDA FoodData Central, Open Food Facts or IFCT, which are open sources. Their terms differ from scraping a commercial site.
 
 ## Run locally
 ```bash

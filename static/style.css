@@ -17,7 +17,7 @@ h1{font-size:1.8rem;letter-spacing:-.02em;margin:.2rem 0 1rem}
 .feat{background:var(--card);border-radius:18px;padding:1.1rem;border:1px solid var(--line)}
 .feat b{display:block;margin:.3rem 0 .2rem}.feat span{color:var(--mut);font-size:.92rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.2rem;margin:.9rem 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
-form p{display:grid;gap:.35rem;font-weight:600;font-size:.9rem;margin:0 0 .9rem}
+form>div{display:grid;gap:.35rem;font-weight:600;font-size:.9rem;margin:0 0 .9rem}
 input,select{width:100%;padding:.8rem .9rem;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:1rem;background:#fff}
 input:focus,select:focus{outline:none;border-color:var(--g1);box-shadow:0 0 0 3px rgba(22,163,74,.15)}
 .btn,form button.btn,main form button{display:inline-block;padding:.85rem 1.4rem;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:0;border-radius:14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
@@ -43,3 +43,21 @@ main form button{width:100%;margin-top:.4rem}
  .hero h1{font-size:1.8rem}
  .feats{grid-template-columns:1fr}.feat{display:flex;gap:.8rem;align-items:center}.feat b{margin:0}
 }
+.pill.warn{background:#fef2f2;color:#b91c1c}
+.day summary{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;list-style:none}
+.day summary::-webkit-details-marker{display:none}
+.meal{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.7rem}
+.meal ul{list-style:none;padding:0;margin:.4rem 0 0}.meal li{display:flex;justify-content:space-between;gap:.6rem;padding:.25rem 0;font-size:.92rem;flex-wrap:wrap}
+form ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-weight:500}
+
+input[type=radio],input[type=checkbox]{width:auto;margin:0;accent-color:var(--g1);transform:scale(1.2)}
+form>div>div{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+form>div>div>div>label{display:flex;gap:.6rem;align-items:center;font-weight:500;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+form>div>div>div>label:has(input:checked){border-color:var(--g1);background:#f0fdf4}
+.meal li{flex-direction:column;gap:0}
+form fieldset{border:0;padding:0;margin:0 0 .9rem;min-width:0}
+form legend{font-weight:600;font-size:.9rem;padding:0;margin-bottom:.5rem}
+form fieldset>div{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+form fieldset>div>div>label{display:flex;gap:.6rem;align-items:center;font-weight:500;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+form fieldset>div>div>label:has(input:checked){border-color:var(--g1);background:#f0fdf4}
+.sub{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}

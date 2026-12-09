@@ -1,0 +1,852 @@
+[
+ {
+  "name": "Cooked white rice",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 130,
+  "protein": 2.7,
+  "carbs": 28,
+  "fat": 0.3,
+  "fiber": 0.4,
+  "serving": 150,
+  "meals": "ld"
+ },
+ {
+  "name": "Cooked brown rice",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 123,
+  "protein": 2.7,
+  "carbs": 26,
+  "fat": 1,
+  "fiber": 1.8,
+  "serving": 150,
+  "meals": "ld"
+ },
+ {
+  "name": "Chapati (whole wheat roti)",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [
+   "gluten"
+  ],
+  "kcal": 297,
+  "protein": 9,
+  "carbs": 46,
+  "fat": 7,
+  "fiber": 5,
+  "serving": 80,
+  "meals": "ld"
+ },
+ {
+  "name": "Cooked quinoa",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 120,
+  "protein": 4.4,
+  "carbs": 21,
+  "fat": 1.9,
+  "fiber": 2.8,
+  "serving": 150,
+  "meals": "ld"
+ },
+ {
+  "name": "Cooked millet",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 119,
+  "protein": 3.5,
+  "carbs": 23.7,
+  "fat": 1,
+  "fiber": 1.3,
+  "serving": 150,
+  "meals": "ld"
+ },
+ {
+  "name": "Boiled potato",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 87,
+  "protein": 1.9,
+  "carbs": 20,
+  "fat": 0.1,
+  "fiber": 1.8,
+  "serving": 150,
+  "meals": "ld"
+ },
+ {
+  "name": "Baked sweet potato",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 90,
+  "protein": 2,
+  "carbs": 21,
+  "fat": 0.2,
+  "fiber": 3.3,
+  "serving": 150,
+  "meals": "ld"
+ },
+ {
+  "name": "Cooked pasta",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [
+   "gluten"
+  ],
+  "kcal": 158,
+  "protein": 5.8,
+  "carbs": 31,
+  "fat": 0.9,
+  "fiber": 1.8,
+  "serving": 150,
+  "meals": "ld"
+ },
+ {
+  "name": "Oats porridge (with water)",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [
+   "gluten"
+  ],
+  "kcal": 71,
+  "protein": 2.5,
+  "carbs": 12,
+  "fat": 1.5,
+  "fiber": 1.7,
+  "serving": 250,
+  "meals": "b"
+ },
+ {
+  "name": "Whole wheat bread",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [
+   "gluten"
+  ],
+  "kcal": 247,
+  "protein": 13,
+  "carbs": 41,
+  "fat": 3.4,
+  "fiber": 7,
+  "serving": 60,
+  "meals": "b"
+ },
+ {
+  "name": "Idli",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 130,
+  "protein": 4,
+  "carbs": 27,
+  "fat": 0.4,
+  "fiber": 1,
+  "serving": 120,
+  "meals": "b"
+ },
+ {
+  "name": "Plain dosa",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 168,
+  "protein": 3.9,
+  "carbs": 29,
+  "fat": 3.7,
+  "fiber": 1,
+  "serving": 100,
+  "meals": "b"
+ },
+ {
+  "name": "Poha",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 130,
+  "protein": 2.6,
+  "carbs": 24,
+  "fat": 2.5,
+  "fiber": 1,
+  "serving": 150,
+  "meals": "b"
+ },
+ {
+  "name": "Upma",
+  "role": "carb",
+  "diet": "vegan",
+  "allergens": [
+   "gluten"
+  ],
+  "kcal": 120,
+  "protein": 3,
+  "carbs": 19,
+  "fat": 3.5,
+  "fiber": 1.5,
+  "serving": 180,
+  "meals": "b"
+ },
+ {
+  "name": "Boiled egg",
+  "role": "protein",
+  "diet": "egg",
+  "allergens": [
+   "egg"
+  ],
+  "kcal": 155,
+  "protein": 13,
+  "carbs": 1.1,
+  "fat": 11,
+  "fiber": 0,
+  "serving": 100,
+  "meals": "bld"
+ },
+ {
+  "name": "Egg whites (cooked)",
+  "role": "protein",
+  "diet": "egg",
+  "allergens": [
+   "egg"
+  ],
+  "kcal": 52,
+  "protein": 11,
+  "carbs": 0.7,
+  "fat": 0.2,
+  "fiber": 0,
+  "serving": 100,
+  "meals": "b"
+ },
+ {
+  "name": "Chicken breast (cooked)",
+  "role": "protein",
+  "diet": "nonveg",
+  "allergens": [],
+  "kcal": 165,
+  "protein": 31,
+  "carbs": 0,
+  "fat": 3.6,
+  "fiber": 0,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "Lean mutton (cooked)",
+  "role": "protein",
+  "diet": "nonveg",
+  "allergens": [],
+  "kcal": 206,
+  "protein": 30,
+  "carbs": 0,
+  "fat": 8,
+  "fiber": 0,
+  "serving": 100,
+  "meals": "ld"
+ },
+ {
+  "name": "Salmon (cooked)",
+  "role": "protein",
+  "diet": "nonveg",
+  "allergens": [
+   "fish"
+  ],
+  "kcal": 206,
+  "protein": 22,
+  "carbs": 0,
+  "fat": 12,
+  "fiber": 0,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "White fish (cooked)",
+  "role": "protein",
+  "diet": "nonveg",
+  "allergens": [
+   "fish"
+  ],
+  "kcal": 128,
+  "protein": 26,
+  "carbs": 0,
+  "fat": 2.7,
+  "fiber": 0,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "Tuna (canned in water)",
+  "role": "protein",
+  "diet": "nonveg",
+  "allergens": [
+   "fish"
+  ],
+  "kcal": 116,
+  "protein": 26,
+  "carbs": 0,
+  "fat": 0.8,
+  "fiber": 0,
+  "serving": 100,
+  "meals": "ld"
+ },
+ {
+  "name": "Shrimp (cooked)",
+  "role": "protein",
+  "diet": "nonveg",
+  "allergens": [
+   "shellfish"
+  ],
+  "kcal": 99,
+  "protein": 24,
+  "carbs": 0.2,
+  "fat": 0.3,
+  "fiber": 0,
+  "serving": 100,
+  "meals": "ld"
+ },
+ {
+  "name": "Paneer",
+  "role": "protein",
+  "diet": "veg",
+  "allergens": [
+   "dairy"
+  ],
+  "kcal": 265,
+  "protein": 18,
+  "carbs": 1.2,
+  "fat": 20,
+  "fiber": 0,
+  "serving": 80,
+  "meals": "bld"
+ },
+ {
+  "name": "Firm tofu",
+  "role": "protein",
+  "diet": "vegan",
+  "allergens": [
+   "soy"
+  ],
+  "kcal": 144,
+  "protein": 17,
+  "carbs": 3,
+  "fat": 9,
+  "fiber": 2,
+  "serving": 120,
+  "meals": "bld"
+ },
+ {
+  "name": "Greek yogurt (plain)",
+  "role": "protein",
+  "diet": "veg",
+  "allergens": [
+   "dairy"
+  ],
+  "kcal": 59,
+  "protein": 10,
+  "carbs": 3.6,
+  "fat": 0.4,
+  "fiber": 0,
+  "serving": 150,
+  "meals": "b"
+ },
+ {
+  "name": "Curd (dahi)",
+  "role": "protein",
+  "diet": "veg",
+  "allergens": [
+   "dairy"
+  ],
+  "kcal": 61,
+  "protein": 3.5,
+  "carbs": 4.7,
+  "fat": 3.3,
+  "fiber": 0,
+  "serving": 150,
+  "meals": "bld"
+ },
+ {
+  "name": "Cooked lentils (dal)",
+  "role": "protein",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 116,
+  "protein": 9,
+  "carbs": 20,
+  "fat": 0.4,
+  "fiber": 7.9,
+  "serving": 150,
+  "meals": "ld"
+ },
+ {
+  "name": "Cooked chickpeas",
+  "role": "protein",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 164,
+  "protein": 8.9,
+  "carbs": 27,
+  "fat": 2.6,
+  "fiber": 7.6,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "Cooked rajma (kidney beans)",
+  "role": "protein",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 127,
+  "protein": 8.7,
+  "carbs": 22.8,
+  "fat": 0.5,
+  "fiber": 6.4,
+  "serving": 150,
+  "meals": "ld"
+ },
+ {
+  "name": "Cooked moong dal",
+  "role": "protein",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 105,
+  "protein": 7,
+  "carbs": 19,
+  "fat": 0.4,
+  "fiber": 7.6,
+  "serving": 150,
+  "meals": "bld"
+ },
+ {
+  "name": "Cooked soya chunks",
+  "role": "protein",
+  "diet": "vegan",
+  "allergens": [
+   "soy"
+  ],
+  "kcal": 115,
+  "protein": 17,
+  "carbs": 11,
+  "fat": 0.2,
+  "fiber": 4,
+  "serving": 100,
+  "meals": "ld"
+ },
+ {
+  "name": "Milk (whole)",
+  "role": "protein",
+  "diet": "veg",
+  "allergens": [
+   "dairy"
+  ],
+  "kcal": 61,
+  "protein": 3.2,
+  "carbs": 4.8,
+  "fat": 3.3,
+  "fiber": 0,
+  "serving": 200,
+  "meals": "b"
+ },
+ {
+  "name": "Soy milk",
+  "role": "protein",
+  "diet": "vegan",
+  "allergens": [
+   "soy"
+  ],
+  "kcal": 54,
+  "protein": 3.3,
+  "carbs": 6,
+  "fat": 1.8,
+  "fiber": 0.6,
+  "serving": 200,
+  "meals": "b"
+ },
+ {
+  "name": "Cooked spinach",
+  "role": "veg",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 23,
+  "protein": 3,
+  "carbs": 3.6,
+  "fat": 0.3,
+  "fiber": 2.4,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "Steamed broccoli",
+  "role": "veg",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 35,
+  "protein": 2.4,
+  "carbs": 7.2,
+  "fat": 0.4,
+  "fiber": 3.3,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "Mixed vegetable sabzi",
+  "role": "veg",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 60,
+  "protein": 2,
+  "carbs": 8,
+  "fat": 2.5,
+  "fiber": 3,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "Cucumber salad",
+  "role": "veg",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 15,
+  "protein": 0.7,
+  "carbs": 3.6,
+  "fat": 0.1,
+  "fiber": 0.5,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "Carrot",
+  "role": "veg",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 41,
+  "protein": 0.9,
+  "carbs": 9.6,
+  "fat": 0.2,
+  "fiber": 2.8,
+  "serving": 100,
+  "meals": "ld"
+ },
+ {
+  "name": "Cooked cauliflower",
+  "role": "veg",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 23,
+  "protein": 1.8,
+  "carbs": 4.1,
+  "fat": 0.5,
+  "fiber": 2.3,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "Cooked okra (bhindi)",
+  "role": "veg",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 22,
+  "protein": 1.9,
+  "carbs": 4.5,
+  "fat": 0.2,
+  "fiber": 2.5,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "Tomato",
+  "role": "veg",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 18,
+  "protein": 0.9,
+  "carbs": 3.9,
+  "fat": 0.2,
+  "fiber": 1.2,
+  "serving": 100,
+  "meals": "ld"
+ },
+ {
+  "name": "Cooked cabbage",
+  "role": "veg",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 23,
+  "protein": 1.3,
+  "carbs": 5.5,
+  "fat": 0.1,
+  "fiber": 1.8,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "Cooked green beans",
+  "role": "veg",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 35,
+  "protein": 1.9,
+  "carbs": 7.9,
+  "fat": 0.3,
+  "fiber": 3.2,
+  "serving": 120,
+  "meals": "ld"
+ },
+ {
+  "name": "Banana",
+  "role": "fruit",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 89,
+  "protein": 1.1,
+  "carbs": 23,
+  "fat": 0.3,
+  "fiber": 2.6,
+  "serving": 120,
+  "meals": "bs"
+ },
+ {
+  "name": "Apple",
+  "role": "fruit",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 52,
+  "protein": 0.3,
+  "carbs": 14,
+  "fat": 0.2,
+  "fiber": 2.4,
+  "serving": 150,
+  "meals": "bs"
+ },
+ {
+  "name": "Orange",
+  "role": "fruit",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 47,
+  "protein": 0.9,
+  "carbs": 12,
+  "fat": 0.1,
+  "fiber": 2.4,
+  "serving": 150,
+  "meals": "bs"
+ },
+ {
+  "name": "Papaya",
+  "role": "fruit",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 43,
+  "protein": 0.5,
+  "carbs": 11,
+  "fat": 0.3,
+  "fiber": 1.7,
+  "serving": 150,
+  "meals": "bs"
+ },
+ {
+  "name": "Guava",
+  "role": "fruit",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 68,
+  "protein": 2.6,
+  "carbs": 14,
+  "fat": 1,
+  "fiber": 5.4,
+  "serving": 100,
+  "meals": "bs"
+ },
+ {
+  "name": "Mango",
+  "role": "fruit",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 60,
+  "protein": 0.8,
+  "carbs": 15,
+  "fat": 0.4,
+  "fiber": 1.6,
+  "serving": 150,
+  "meals": "bs"
+ },
+ {
+  "name": "Pomegranate",
+  "role": "fruit",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 83,
+  "protein": 1.7,
+  "carbs": 19,
+  "fat": 1.2,
+  "fiber": 4,
+  "serving": 100,
+  "meals": "bs"
+ },
+ {
+  "name": "Grapes",
+  "role": "fruit",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 69,
+  "protein": 0.7,
+  "carbs": 18,
+  "fat": 0.2,
+  "fiber": 0.9,
+  "serving": 100,
+  "meals": "bs"
+ },
+ {
+  "name": "Watermelon",
+  "role": "fruit",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 30,
+  "protein": 0.6,
+  "carbs": 7.6,
+  "fat": 0.2,
+  "fiber": 0.4,
+  "serving": 200,
+  "meals": "bs"
+ },
+ {
+  "name": "Almonds",
+  "role": "snack",
+  "diet": "vegan",
+  "allergens": [
+   "nuts"
+  ],
+  "kcal": 579,
+  "protein": 21,
+  "carbs": 22,
+  "fat": 50,
+  "fiber": 12.5,
+  "serving": 25,
+  "meals": "s"
+ },
+ {
+  "name": "Walnuts",
+  "role": "snack",
+  "diet": "vegan",
+  "allergens": [
+   "nuts"
+  ],
+  "kcal": 654,
+  "protein": 15,
+  "carbs": 14,
+  "fat": 65,
+  "fiber": 6.7,
+  "serving": 25,
+  "meals": "s"
+ },
+ {
+  "name": "Cashews",
+  "role": "snack",
+  "diet": "vegan",
+  "allergens": [
+   "nuts"
+  ],
+  "kcal": 553,
+  "protein": 18,
+  "carbs": 30,
+  "fat": 44,
+  "fiber": 3.3,
+  "serving": 25,
+  "meals": "s"
+ },
+ {
+  "name": "Peanuts",
+  "role": "snack",
+  "diet": "vegan",
+  "allergens": [
+   "peanut"
+  ],
+  "kcal": 567,
+  "protein": 26,
+  "carbs": 16,
+  "fat": 49,
+  "fiber": 8.5,
+  "serving": 30,
+  "meals": "s"
+ },
+ {
+  "name": "Pumpkin seeds",
+  "role": "snack",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 559,
+  "protein": 30,
+  "carbs": 11,
+  "fat": 49,
+  "fiber": 6,
+  "serving": 25,
+  "meals": "s"
+ },
+ {
+  "name": "Chia seeds",
+  "role": "snack",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 486,
+  "protein": 17,
+  "carbs": 42,
+  "fat": 31,
+  "fiber": 34,
+  "serving": 15,
+  "meals": "s"
+ },
+ {
+  "name": "Flaxseeds",
+  "role": "snack",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 534,
+  "protein": 18,
+  "carbs": 29,
+  "fat": 42,
+  "fiber": 27,
+  "serving": 15,
+  "meals": "s"
+ },
+ {
+  "name": "Makhana (fox nuts)",
+  "role": "snack",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 347,
+  "protein": 9.7,
+  "carbs": 77,
+  "fat": 0.1,
+  "fiber": 14.5,
+  "serving": 25,
+  "meals": "s"
+ },
+ {
+  "name": "Roasted chana",
+  "role": "snack",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 364,
+  "protein": 19,
+  "carbs": 61,
+  "fat": 6,
+  "fiber": 17,
+  "serving": 30,
+  "meals": "s"
+ },
+ {
+  "name": "Dates",
+  "role": "snack",
+  "diet": "vegan",
+  "allergens": [],
+  "kcal": 277,
+  "protein": 1.8,
+  "carbs": 75,
+  "fat": 0.2,
+  "fiber": 6.7,
+  "serving": 30,
+  "meals": "s"
+ }
+]

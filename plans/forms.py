@@ -3,7 +3,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
 from .calculator import calculate
-from .models import Plan
+from .models import ALLERGY_CHOICES, Plan
 
 
 class SignupForm(UserCreationForm):
@@ -13,9 +13,17 @@ class SignupForm(UserCreationForm):
 
 
 class PlanForm(forms.ModelForm):
+    diet = forms.ChoiceField(choices=Plan._meta.get_field('diet').choices, widget=forms.RadioSelect, initial='veg',
+                             label='Food preference')
+    allergies = forms.MultipleChoiceField(choices=ALLERGY_CHOICES, widget=forms.CheckboxSelectMultiple,
+                                          required=False, label='Allergies to avoid')
+
     class Meta:
         model = Plan
-        fields = ('name', 'sex', 'age', 'height_cm', 'weight_kg', 'activity', 'goal')
+        fields = ('name', 'sex', 'age', 'height_cm', 'weight_kg', 'activity', 'goal', 'diet', 'allergies')
+
+    def clean_allergies(self):
+        return ','.join(self.cleaned_data['allergies'])
 
     def clean(self):
         data = super().clean()

@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .forms import PlanForm, SignupForm
+from .mealplan import build_week
 from .models import Plan
 
 
@@ -40,7 +41,13 @@ def plan_new(request):
 @login_required
 def plan_detail(request, pk):
     plan = get_object_or_404(Plan, pk=pk, user=request.user)
-    return render(request, 'plan_detail.html', {'plan': plan})
+    try:
+        shuffle = int(request.GET.get('v', 0))
+    except ValueError:
+        shuffle = 0
+    days = build_week(plan, shuffle)
+    avg = {k: round(sum(d[k] for d in days) / 7) for k in ('kcal', 'protein', 'carbs', 'fat', 'fiber')}
+    return render(request, 'plan_detail.html', {'plan': plan, 'days': days, 'avg': avg, 'next_v': shuffle + 1})
 
 
 @login_required
