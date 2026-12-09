@@ -43,3 +43,8 @@ Estimates are for general information only and are not medical advice.
 
 ## License
 MIT
+
+## Deploy on Render (no local Python needed)
+1. Push this repo to GitHub (done) and sign in at https://render.com with GitHub.
+2. New → **Blueprint**, select this repo, and click **Apply**. `render.yaml` creates the web service and a free PostgreSQL database.
+3. When the build finishes, open the `onrender.com` URL.
