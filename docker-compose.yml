@@ -1,0 +1,21 @@
+name: nutrition-diet-planner
+
+services:
+  web:
+    build: .
+    container_name: nutrition-diet-planner
+    restart: unless-stopped
+    ports:
+      - "${PORT:-80}:8000"
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
+      DJANGO_DEBUG: "0"
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
+      DJANGO_HTTPS: ${DJANGO_HTTPS:-0}
+      DJANGO_DB_PATH: /data/db.sqlite3
+    volumes:
+      - nutrition-data:/data
+
+volumes:
+  nutrition-data:

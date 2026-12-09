@@ -61,3 +61,10 @@ curl -fsSL https://raw.githubusercontent.com/ajmalaji81/Nutrition-Diet-Planner/m
 bash setup.sh            # or: bash setup.sh yourdomain.com
 ```
 This installs nginx and gunicorn, creates a systemd service, and serves the app on port 80. Re-run it to update. Settings live in `/etc/nutriplan.env`.
+
+## Run with Docker
+```bash
+cp .env.example .env     # then edit DJANGO_SECRET_KEY and hosts
+docker compose up -d --build
+```
+The container is named `nutrition-diet-planner` and listens on port 80 (change with `PORT` in `.env`). Data is kept in the `nutrition-data` volume. Update with `git pull && docker compose up -d --build`.
