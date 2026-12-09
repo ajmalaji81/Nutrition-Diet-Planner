@@ -1,7 +1,12 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1>Plan your nutrition</h1>
-<p>Get daily calorie and macro targets for your goal, and save your plans.</p>
+<section class="hero"><h1>Eat smarter, reach your goal</h1>
+<p>Personalised daily calories and macros in seconds. Save your plans and use them on any device.</p>
 {% if user.is_authenticated %}<a class="btn" href="{% url 'plan_new' %}">Create a plan</a>
-{% else %}<a class="btn" href="{% url 'signup' %}">Get started free</a>{% endif %}
+{% else %}<a class="btn" href="{% url 'signup' %}">Get started free</a>{% endif %}</section>
+<div class="feats">
+<div class="feat">🎯<b>Goal based</b><span>Lose, maintain or gain.</span></div>
+<div class="feat">📊<b>Macro targets</b><span>Protein, carbs and fat in grams.</span></div>
+<div class="feat">📱<b>Works everywhere</b><span>Install it on your phone.</span></div>
+</div>
 {% endblock %}

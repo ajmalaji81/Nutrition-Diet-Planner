@@ -1,7 +1,10 @@
 {% extends 'base.html' %}
 {% block content %}<h1>{{ plan.name }}</h1>
-<div class="card"><h2>{{ plan.calories }} kcal/day</h2>
-<p>BMR {{ plan.bmr }} · TDEE {{ plan.tdee }} · {{ plan.get_goal_display }}</p>
-<div class="macros"><div><b>{{ plan.protein_g }} g</b><br>Protein</div><div><b>{{ plan.carbs_g }} g</b><br>Carbs</div><div><b>{{ plan.fat_g }} g</b><br>Fat</div></div></div>
-<form method="post" action="{% url 'plan_delete' plan.pk %}">{% csrf_token %}<button class="btn danger">Delete</button></form>
+<div class="card"><div class="big">{{ plan.calories }} <small>kcal / day</small></div>
+<p class="sub"><span class="pill">{{ plan.get_goal_display }}</span> BMR {{ plan.bmr }} · TDEE {{ plan.tdee }}</p>
+<div class="bar"><div class="t"><span>Protein</span><span>{{ plan.protein_g }} g</span></div><div class="tr"><i style="width:30%;background:var(--p)"></i></div></div>
+<div class="bar"><div class="t"><span>Carbs</span><span>{{ plan.carbs_g }} g</span></div><div class="tr"><i style="width:40%;background:var(--c)"></i></div></div>
+<div class="bar"><div class="t"><span>Fat</span><span>{{ plan.fat_g }} g</span></div><div class="tr"><i style="width:30%;background:var(--f)"></i></div></div>
+<p class="muted">Calorie split: 30% protein · 40% carbs · 30% fat</p></div>
+<form method="post" action="{% url 'plan_delete' plan.pk %}" onsubmit="return confirm('Delete this plan?')">{% csrf_token %}<button class="danger">Delete plan</button></form>
 {% endblock %}

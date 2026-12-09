@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1>My plans</h1><a class="btn" href="{% url 'plan_new' %}">New plan</a>
-{% for p in plans %}<div class="card"><a href="{% url 'plan_detail' p.pk %}"><b>{{ p.name }}</b></a>
-<div>{{ p.calories }} kcal · {{ p.get_goal_display }} · {{ p.created|date:"M j, Y" }}</div></div>
-{% empty %}<p>No plans yet.</p>{% endfor %}
+<div class="row"><h1>My plans</h1><a class="btn" href="{% url 'plan_new' %}">+ New</a></div>
+{% for p in plans %}<div class="card row"><div><a class="t" href="{% url 'plan_detail' p.pk %}">{{ p.name }}</a>
+<div class="muted">{{ p.created|date:"M j, Y" }} · P {{ p.protein_g }}g · C {{ p.carbs_g }}g · F {{ p.fat_g }}g</div></div>
+<div style="text-align:right"><b>{{ p.calories }}</b><div class="muted">kcal</div></div></div>
+{% empty %}<div class="card" style="text-align:center"><p>No plans yet.</p><a class="btn" href="{% url 'plan_new' %}">Create your first plan</a></div>{% endfor %}
 {% endblock %}

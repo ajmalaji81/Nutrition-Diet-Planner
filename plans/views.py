@@ -1,4 +1,5 @@
 from django.contrib.auth import login
+from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -47,3 +48,19 @@ def plan_detail(request, pk):
 def plan_delete(request, pk):
     get_object_or_404(Plan, pk=pk, user=request.user).delete()
     return redirect('dashboard')
+
+
+def service_worker(request):
+    js = """
+const C='nutriplan-v1';
+self.addEventListener('install',e=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  e.respondWith(fetch(e.request).then(r=>{
+    if(new URL(e.request.url).pathname.startsWith('/static/')){const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));}
+    return r;
+  }).catch(()=>caches.match(e.request)));
+});
+"""
+    return HttpResponse(js, content_type='application/javascript')
