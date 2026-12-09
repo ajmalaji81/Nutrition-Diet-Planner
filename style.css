@@ -1,0 +1,8 @@
+body { font-family: system-ui, sans-serif; background: #f4f7f4; margin: 0; color: #1e2b1e; }
+main { max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
+form { display: grid; gap: .75rem; }
+label { display: grid; gap: .25rem; font-weight: 600; }
+input, select { padding: .5rem; border: 1px solid #b9c7b9; border-radius: 6px; font-size: 1rem; }
+button { padding: .7rem; background: #2e7d32; color: #fff; border: 0; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+#result { margin-top: 1.5rem; padding: 1rem; background: #fff; border-radius: 8px; }
+.note { font-size: .8rem; color: #667; }
