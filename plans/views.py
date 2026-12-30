@@ -8,6 +8,8 @@ from .forms import PlanForm, SignupForm
 from .mealplan import build_week
 from .models import Plan
 
+MAX_PLANS = 20
+
 
 def home(request):
     return render(request, 'home.html')
@@ -29,7 +31,9 @@ def dashboard(request):
 @login_required
 def plan_new(request):
     form = PlanForm(request.POST or None)
-    if request.method == 'POST' and form.is_valid():
+    if request.method == 'POST' and request.user.plans.count() >= MAX_PLANS:
+        form.add_error(None, f'You can save up to {MAX_PLANS} plans. Delete one to add another.')
+    elif request.method == 'POST' and form.is_valid():
         plan = form.save(commit=False)
         plan.user = request.user
         form.instance = plan

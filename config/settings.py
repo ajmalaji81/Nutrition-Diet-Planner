@@ -21,10 +21,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-insecure-change-me')
+_DEV_KEY = 'dev-insecure-change-me'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', _DEV_KEY)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
+
+if not DEBUG and SECRET_KEY == _DEV_KEY:
+    from django.core.exceptions import ImproperlyConfigured
+    raise ImproperlyConfigured('Set DJANGO_SECRET_KEY when DJANGO_DEBUG=0.')
 
 ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
@@ -156,6 +161,7 @@ if os.environ.get('DJANGO_HTTPS') == '1':
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_HSTS_SECONDS = 3600  # raise once HTTPS is confirmed stable
 
 if os.environ.get('DJANGO_DB_PATH') and not os.environ.get('DATABASE_URL'):
     DATABASES['default']['NAME'] = os.environ['DJANGO_DB_PATH']

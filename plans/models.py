@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.db import models
 
-from .calculator import ACTIVITY, GOALS
+from .calculator import ACTIVITY, GOALS, min_calories
 
 
 class Food(models.Model):
@@ -62,6 +62,10 @@ class Plan(models.Model):
 
     def __str__(self):
         return f'{self.name} ({self.user})'
+
+    @property
+    def at_calorie_floor(self):
+        return self.goal == 'lose' and self.calories <= min_calories(self.sex)
 
     @property
     def allergy_list(self):

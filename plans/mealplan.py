@@ -48,8 +48,8 @@ def build_week(plan, seed=0, foods=None):
                 picks[slot] = rng.choice(fresh or opts)
                 last[(letter, slot)] = picks[slot].pk
             items = {}
-            for slot in ('veg', 'fruit', 'snack'):
-                if slot in picks and not (slot == 'snack'):
+            for slot in ('veg', 'fruit'):
+                if slot in picks:
                     items[slot] = _item(picks[slot], picks[slot].serving)
             if 'protein' in picks:
                 f = picks['protein']
@@ -72,7 +72,7 @@ def build_week(plan, seed=0, foods=None):
             for m in meals:
                 m['items'] = [_item(i['food'], i['grams'] * factor) for i in m['items']]
         for m in meals:
-            m.update(label=m['label'], **_totals(m['items']))
+            m.update(_totals(m['items']))
         day_items = [i for m in meals for i in m['items']]
         days.append({'n': d + 1, 'meals': meals, **_totals(day_items)})
     return days

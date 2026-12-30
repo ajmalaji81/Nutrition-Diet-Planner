@@ -13,11 +13,21 @@ GOALS = {
 }
 
 
+MIN_CALORIES = {'female': 1200, 'male': 1500}  # common minimum daily intake guidance
+
+
+def min_calories(sex):
+    return MIN_CALORIES[sex]
+
+
 def calculate(sex, age, height, weight, activity, goal):
-    """Mifflin-St Jeor BMR, TDEE and a 30/40/30 protein/carb/fat split."""
+    """Mifflin-St Jeor BMR, TDEE and a 30/40/30 protein/carb/fat split.
+
+    Calories never go below a safe minimum, so a weight-loss deficit cannot
+    produce a dangerously low target for small or older users."""
     bmr = 10 * weight + 6.25 * height - 5 * age + (5 if sex == 'male' else -161)
     tdee = bmr * ACTIVITY[activity][1]
-    calories = round(tdee + GOALS[goal][1])
+    calories = max(round(tdee + GOALS[goal][1]), min_calories(sex))
     return {
         'bmr': round(bmr),
         'tdee': round(tdee),

@@ -27,7 +27,7 @@ class PlanForm(forms.ModelForm):
 
     def clean(self):
         data = super().clean()
-        for f, lo, hi in (('age', 10, 100), ('height_cm', 100, 250), ('weight_kg', 30, 300)):
+        for f, lo, hi in (('age', 18, 100), ('height_cm', 100, 250), ('weight_kg', 30, 300)):
             v = data.get(f)
             if v is not None and not lo <= v <= hi:
                 self.add_error(f, f'Must be between {lo} and {hi}.')

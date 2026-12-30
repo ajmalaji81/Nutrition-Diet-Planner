@@ -13,8 +13,8 @@ class CalculatorTests(TestCase):
         assert calculate('male', 30, 170, 70, 'moderate', 'maintain')['bmr'] == 1618
 
     def test_lose_is_500_below(self):
-        m = calculate('female', 30, 165, 60, 'sedentary', 'maintain')
-        l = calculate('female', 30, 165, 60, 'sedentary', 'lose')
+        m = calculate('female', 30, 175, 80, 'moderate', 'maintain')
+        l = calculate('female', 30, 175, 80, 'moderate', 'lose')
         assert m['calories'] - l['calories'] == 500
 
 
@@ -111,3 +111,41 @@ class MealPlanTests(TestCase):
         r = self.client.get(reverse('plan_detail', args=[plan.pk]))
         self.assertContains(r, '7-day meal plan')
         self.assertNotContains(r, 'Paneer')
+
+
+class SafetyTests(TestCase):
+    def test_calorie_floor_for_small_woman(self):
+        r = calculate('female', 80, 155, 50, 'sedentary', 'lose')
+        self.assertEqual(r['calories'], 1200)
+
+    def test_calorie_floor_for_man(self):
+        r = calculate('male', 70, 160, 50, 'sedentary', 'lose')
+        self.assertEqual(r['calories'], 1500)
+
+    def test_floor_does_not_lower_normal_targets(self):
+        r = calculate('male', 30, 170, 70, 'moderate', 'maintain')
+        self.assertEqual(r['calories'], r['tdee'])
+
+    def test_minors_rejected(self):
+        u = User.objects.create_user('kid', password='pw12345!x')
+        self.client.force_login(u)
+        self.client.post(reverse('plan_new'), {**DATA, 'age': 17})
+        self.assertEqual(Plan.objects.count(), 0)
+
+    def test_floor_notice_shown(self):
+        u = User.objects.create_user('lowcal', password='pw12345!x')
+        self.client.force_login(u)
+        self.client.post(reverse('plan_new'), {**DATA, 'sex': 'female', 'age': 80, 'height_cm': 155,
+                                               'weight_kg': 50, 'activity': 'sedentary', 'goal': 'lose'})
+        p = Plan.objects.get()
+        self.assertEqual(p.calories, 1200)
+        r = self.client.get(reverse('plan_detail', args=[p.pk]))
+        self.assertContains(r, 'minimum recommended daily intake')
+
+    def test_plan_limit(self):
+        from .views import MAX_PLANS
+        u = User.objects.create_user('many', password='pw12345!x')
+        self.client.force_login(u)
+        for _ in range(MAX_PLANS + 2):
+            self.client.post(reverse('plan_new'), DATA)
+        self.assertEqual(Plan.objects.filter(user=u).count(), MAX_PLANS)

@@ -3,6 +3,7 @@
 <div class="card"><div class="big">{{ plan.calories }} <small>kcal / day</small></div>
 <p class="sub"><span class="pill">{{ plan.get_goal_display }}</span> <span class="pill">{{ plan.get_diet_display }}</span>
 {% for a in plan.allergy_list %}<span class="pill warn">No {{ a }}</span>{% endfor %}</p>
+{% if plan.at_calorie_floor %}<p class="muted" style="color:#b45309">⚠️ Your target was raised to the minimum recommended daily intake. A larger calorie deficit is not advised without medical supervision.</p>{% endif %}
 <div class="bar"><div class="t"><span>Protein</span><span>{{ plan.protein_g }} g</span></div><div class="tr"><i style="width:30%;background:var(--p)"></i></div></div>
 <div class="bar"><div class="t"><span>Carbs</span><span>{{ plan.carbs_g }} g</span></div><div class="tr"><i style="width:40%;background:var(--c)"></i></div></div>
 <div class="bar"><div class="t"><span>Fat</span><span>{{ plan.fat_g }} g</span></div><div class="tr"><i style="width:30%;background:var(--f)"></i></div></div>
