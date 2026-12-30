@@ -8,6 +8,9 @@ A Django web app where users sign up, calculate daily calorie and macro targets 
 - Dashboard with saved plans; plans are private to their owner
 - Food preference (vegan / vegetarian / eggetarian / non-vegetarian) and allergies to avoid (gluten, dairy, egg, peanuts, tree nuts, soy, fish, shellfish)
 - 7-day meal plan (breakfast, lunch, snack, dinner) with portions and calories, protein, carbs, fat and fibre per item, meal and day; a Shuffle button gives a new variation
+- Food diary: log what you eat each day (search a food, set the amount in grams, pick the meal), see calories, protein, carbs, fat and fibre against your plan's targets, browse other days, and see the last 7 days
+- "+ Log" button on every meal of a generated plan copies it into today's diary
+- "My foods": add your own foods from a label (per 100 g); they are private to you
 - Admin panel at `/admin/` (the food database is editable there)
 
 ### Food data
@@ -21,6 +24,8 @@ python manage.py createsuperuser   # optional, for /admin/
 python manage.py runserver
 ```
 Open http://127.0.0.1:8000. Run tests with `python manage.py test`.
+
+Dates use `DJANGO_TIME_ZONE` (default `Asia/Kolkata`) to decide which day an entry belongs to.
 
 ## Configuration (environment variables)
 | Variable | Default | Purpose |

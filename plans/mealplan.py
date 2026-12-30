@@ -26,7 +26,7 @@ def _item(food, grams):
 
 def eligible_foods(diet, allergies):
     allergies = set(allergies)
-    return [f for f in Food.objects.all()
+    return [f for f in Food.objects.filter(owner__isnull=True)
             if RANK[f.diet] <= RANK[diet] and not (f.allergen_set & allergies)]
 
 

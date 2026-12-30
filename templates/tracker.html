@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row"><h1>Food diary</h1><a class="btn" style="padding:.5rem 1rem" href="{% url 'my_foods' %}">My foods</a></div>
+
+<div class="card row datenav">
+  <a href="?date={{ prev_day|date:'Y-m-d' }}" aria-label="Previous day">‹</a>
+  <div style="text-align:center"><b>{% if is_today %}Today{% else %}{{ day|date:"D, M j" }}{% endif %}</b>
+    <div class="muted">{{ day|date:"Y-m-d" }}</div></div>
+  <a href="?date={{ next_day|date:'Y-m-d' }}" aria-label="Next day">›</a>
+</div>
+
+<div class="card">
+  <div class="big">{{ totals.kcal }} <small>kcal eaten{% if plan %} of {{ plan.calories }}{% endif %}</small></div>
+  {% if bars %}
+    {% for b in bars %}
+    <div class="bar"><div class="t"><span>{{ b.label }}</span><span>{{ b.value }} / {{ b.target }}{% if b.key != 'kcal' %} g{% endif %}</span></div>
+      <div class="tr"><i style="width:{{ b.pct }}%;background:{% if b.over %}#dc2626{% elif b.key == 'protein' %}var(--p){% elif b.key == 'carbs' %}var(--c){% elif b.key == 'fat' %}var(--f){% else %}var(--g1){% endif %}"></i></div></div>
+    {% endfor %}
+    {% if bars.0.over %}<p class="muted" style="color:#b45309">You are over your calorie target for this day.</p>{% endif %}
+    <p class="muted">Fibre {{ totals.fiber }} g · targets from your plan "{{ plan.name }}"</p>
+  {% else %}
+    <p class="muted">P {{ totals.protein }} g · C {{ totals.carbs }} g · F {{ totals.fat }} g · fibre {{ totals.fiber }} g</p>
+    <p><a class="btn" style="padding:.5rem 1rem" href="{% url 'plan_new' %}">Create a plan to get daily targets</a></p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2 style="margin:.1rem 0 .8rem">Add food</h2>
+  <form method="post" id="logform">{% csrf_token %}
+    <input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+    {{ form.non_field_errors }}
+    <div><label for="foodsearch">Search food</label><input id="foodsearch" type="search" placeholder="e.g. rice, paneer, banana" autocomplete="off"></div>
+    <div><label for="id_food">Food</label>
+      <select name="food" id="id_food" required size="1">
+        <option value="">Select a food…</option>
+        {% for f in foods %}<option value="{{ f.pk }}" data-serving="{{ f.serving }}" data-kcal="{{ f.kcal }}" {% if form.food.value|stringformat:'s' == f.pk|stringformat:'s' %}selected{% endif %}>{{ f.name }}{% if f.owner_id %} ★{% endif %}</option>{% endfor %}
+      </select>{{ form.food.errors }}</div>
+    <div><label for="id_grams">Amount (g)</label><input type="number" name="grams" id="id_grams" min="1" max="3000" value="{{ form.grams.value|default:'' }}" required>{{ form.grams.errors }}
+      <div class="muted" id="preview"></div></div>
+    <div><label for="id_meal">Meal</label>
+      <select name="meal" id="id_meal">{% for k, label in form.fields.meal.choices %}<option value="{{ k }}" {% if form.meal.value == k %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <button>Add to diary</button>
+  </form>
+</div>
+
+{% for m in meals %}
+<div class="card"><div class="row"><b>{{ m.label }}</b><span class="muted">{{ m.kcal }} kcal</span></div>
+  {% for e in m.entries %}
+  <div class="entry"><div><div>{{ e.food.name }} <small class="muted">{{ e.grams }} g</small></div>
+    <div class="muted">{{ e.kcal|floatformat:0 }} kcal · P {{ e.protein|floatformat:0 }} · C {{ e.carbs|floatformat:0 }} · F {{ e.fat|floatformat:0 }}</div></div>
+    <form method="post" action="{% url 'log_delete' e.pk %}">{% csrf_token %}<button class="x" aria-label="Remove {{ e.food.name }}">✕</button></form></div>
+  {% empty %}<p class="muted" style="margin:.4rem 0 0">Nothing logged.</p>{% endfor %}
+</div>
+{% endfor %}
+
+<div class="card"><b>Last 7 days</b>
+  {% for w in week %}<div class="bar"><div class="t"><span>{{ w.date|date:"D j" }}</span><span>{{ w.kcal }} kcal</span></div>
+    <div class="tr"><i style="width:{{ w.pct }}%;background:var(--g1)"></i></div></div>{% endfor %}
+</div>
+
+<script>
+(function(){
+  var sel=document.getElementById('id_food'), grams=document.getElementById('id_grams'),
+      search=document.getElementById('foodsearch'), prev=document.getElementById('preview');
+  var opts=Array.prototype.slice.call(sel.options).slice(1);
+  function preview(){var o=sel.options[sel.selectedIndex];
+    if(o&&o.dataset.kcal&&grams.value){prev.textContent='≈ '+Math.round(o.dataset.kcal*grams.value/100)+' kcal'}else{prev.textContent=''}}
+  sel.addEventListener('change',function(){var o=sel.options[sel.selectedIndex];
+    if(o&&o.dataset.serving&&!grams.value){grams.value=o.dataset.serving}preview()});
+  grams.addEventListener('input',preview);
+  search.addEventListener('input',function(){var q=search.value.toLowerCase();
+    opts.forEach(function(o){o.hidden=q&&o.text.toLowerCase().indexOf(q)<0});
+    var first=opts.filter(function(o){return !o.hidden})[0]; if(q&&first){sel.value=first.value;sel.dispatchEvent(new Event('change'))}});
+  preview();
+})();
+</script>
+{% endblock %}

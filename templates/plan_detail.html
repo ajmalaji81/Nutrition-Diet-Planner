@@ -13,7 +13,8 @@
 <p class="muted">Weekly average: {{ avg.kcal }} kcal · P {{ avg.protein }} g · C {{ avg.carbs }} g · F {{ avg.fat }} g · fibre {{ avg.fiber }} g</p>
 {% for d in days %}
 <details class="card day"{% if forloop.first %} open{% endif %}><summary><b>Day {{ d.n }}</b> <span class="muted">{{ d.kcal }} kcal · P {{ d.protein }} · C {{ d.carbs }} · F {{ d.fat }}</span></summary>
-{% for m in d.meals %}<div class="meal"><div class="row"><b>{{ m.label }}</b><span class="muted">{{ m.kcal }} kcal</span></div>
+{% for m in d.meals %}<div class="meal"><div class="row"><b>{{ m.label }}</b><span class="muted">{{ m.kcal }} kcal</span>
+<form method="post" action="{% url 'plan_log_meal' plan.pk %}">{% csrf_token %}<input type="hidden" name="v" value="{{ cur_v }}"><input type="hidden" name="day" value="{{ d.n }}"><input type="hidden" name="meal" value="{{ forloop.counter0 }}"><button class="logbtn">+ Log</button></form></div>
 <ul>{% for i in m.items %}<li><span>{{ i.food.name }} <small class="muted">{{ i.grams }} g</small></span><span class="muted">{{ i.kcal|floatformat:0 }} kcal · P {{ i.protein|floatformat:0 }} · C {{ i.carbs|floatformat:0 }} · F {{ i.fat|floatformat:0 }}</span></li>{% endfor %}</ul></div>{% endfor %}
 </details>
 {% empty %}{% endfor %}

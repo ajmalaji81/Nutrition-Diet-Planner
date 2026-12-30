@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row"><h1>My foods</h1><a class="btn" style="padding:.5rem 1rem" href="{% url 'tracker' %}">Diary</a></div>
+<p class="muted">Add foods you eat that are not in the built-in list. Enter the values printed on the label, per 100 g.</p>
+<div class="card"><form method="post">{% csrf_token %}{{ form.as_div }}<button>Save food</button></form></div>
+{% for f in foods %}
+<div class="card row"><div><b>{{ f.name }}</b>
+  <div class="muted">{{ f.kcal|floatformat:0 }} kcal · P {{ f.protein|floatformat:0 }} · C {{ f.carbs|floatformat:0 }} · F {{ f.fat|floatformat:0 }} per 100 g</div></div>
+  <form method="post" action="{% url 'food_delete' f.pk %}" onsubmit="return confirm('Delete {{ f.name|escapejs }}?')">{% csrf_token %}<button class="danger" style="width:auto;padding:.5rem .8rem">Delete</button></form></div>
+{% empty %}<p class="muted">You have not added any foods yet.</p>{% endfor %}
+{% endblock %}

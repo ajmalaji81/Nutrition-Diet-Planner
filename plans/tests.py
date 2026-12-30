@@ -149,3 +149,122 @@ class SafetyTests(TestCase):
         for _ in range(MAX_PLANS + 2):
             self.client.post(reverse('plan_new'), DATA)
         self.assertEqual(Plan.objects.filter(user=u).count(), MAX_PLANS)
+
+
+import datetime
+
+from django.utils import timezone
+
+from .models import FoodLog
+
+
+class DiaryTests(TestCase):
+    def setUp(self):
+        self.u = User.objects.create_user('d1', password='pw12345!x')
+        self.client.force_login(self.u)
+        self.rice = Food.objects.get(name='Cooked white rice', owner=None)
+        self.today = timezone.localdate()
+
+    def add(self, **kw):
+        data = {'food': self.rice.pk, 'meal': 'lunch', 'grams': 200, 'date': self.today.isoformat()}
+        data.update(kw)
+        return self.client.post(reverse('tracker'), data)
+
+    def test_login_required(self):
+        self.client.logout()
+        self.assertEqual(self.client.get(reverse('tracker')).status_code, 302)
+
+    def test_add_entry_and_totals(self):
+        r = self.add()
+        self.assertEqual(r.status_code, 302)
+        e = FoodLog.objects.get()
+        self.assertEqual(round(e.kcal), 260)  # 130 kcal / 100 g x 200 g
+        page = self.client.get(reverse('tracker'))
+        self.assertContains(page, '260')
+        self.assertContains(page, 'Cooked white rice')
+
+    def test_targets_shown_from_latest_plan(self):
+        self.client.post(reverse('plan_new'), DATA)
+        plan = Plan.objects.get()
+        self.add()
+        page = self.client.get(reverse('tracker'))
+        self.assertContains(page, f'of {plan.calories}')
+
+    def test_invalid_grams_rejected(self):
+        for g in (0, -5, 99999):
+            self.add(grams=g)
+        self.assertEqual(FoodLog.objects.count(), 0)
+
+    def test_other_day_and_bad_date(self):
+        yesterday = self.today - datetime.timedelta(days=1)
+        self.add(date=yesterday.isoformat())
+        self.assertEqual(FoodLog.objects.get().date, yesterday)
+        today_page = self.client.get(reverse('tracker'))
+        self.assertNotContains(today_page, 'Cooked white rice <small')
+        self.assertEqual(self.client.get(reverse('tracker') + '?date=garbage').status_code, 200)
+
+    def test_delete_own_entry_only(self):
+        self.add()
+        e = FoodLog.objects.get()
+        other = User.objects.create_user('d2', password='pw12345!x')
+        self.client.force_login(other)
+        self.assertEqual(self.client.post(reverse('log_delete', args=[e.pk])).status_code, 404)
+        self.client.force_login(self.u)
+        self.client.post(reverse('log_delete', args=[e.pk]))
+        self.assertEqual(FoodLog.objects.count(), 0)
+
+    def test_custom_food_private_and_loggable(self):
+        r = self.client.post(reverse('my_foods'), {'name': 'Mom dal', 'kcal': 120, 'protein': 8, 'carbs': 18,
+                                                   'fat': 2, 'fiber': 4, 'serving': 150})
+        self.assertEqual(r.status_code, 302)
+        food = Food.objects.get(name='Mom dal')
+        self.assertEqual(food.owner, self.u)
+        self.add(food=food.pk, grams=150)
+        self.assertEqual(FoodLog.objects.get().food, food)
+        other = User.objects.create_user('d3', password='pw12345!x')
+        self.client.force_login(other)
+        page = self.client.get(reverse('tracker'))
+        self.assertNotContains(page, 'Mom dal')
+        self.client.post(reverse('tracker'), {'food': food.pk, 'meal': 'lunch', 'grams': 100, 'date': self.today.isoformat()})
+        self.assertEqual(FoodLog.objects.filter(user=other).count(), 0)
+
+    def test_custom_food_validation(self):
+        bad = [dict(kcal=2000, protein=1, carbs=1, fat=1), dict(kcal=100, protein=60, carbs=60, fat=10),
+               dict(kcal=-1, protein=1, carbs=1, fat=1)]
+        for b in bad:
+            self.client.post(reverse('my_foods'), {'name': 'x', 'fiber': 0, 'serving': 100, **b})
+        self.assertEqual(Food.objects.filter(owner=self.u).count(), 0)
+
+    def test_custom_foods_excluded_from_meal_plans(self):
+        Food.objects.create(owner=self.u, name='Mine', role='protein', diet='vegan', kcal=100, protein=50,
+                            carbs=1, fat=1, serving=100, meals='bld')
+        plan = Plan.objects.create(user=self.u, name='t', sex='male', age=30, height_cm=170, weight_kg=70,
+                                   activity='moderate', goal='maintain', diet='nonveg', bmr=1, tdee=1,
+                                   calories=2500, protein_g=190, carbs_g=250, fat_g=80)
+        names = {i['food'].name for d in build_week(plan) for m in d['meals'] for i in m['items']}
+        self.assertNotIn('Mine', names)
+
+    def test_delete_used_custom_food_is_blocked(self):
+        food = Food.objects.create(owner=self.u, name='Mine', role='snack', diet='nonveg', kcal=100, protein=5,
+                                   carbs=10, fat=2, serving=100)
+        self.add(food=food.pk)
+        self.client.post(reverse('food_delete', args=[food.pk]))
+        self.assertTrue(Food.objects.filter(pk=food.pk).exists())
+
+    def test_log_meal_from_plan(self):
+        self.client.post(reverse('plan_new'), DATA)
+        plan = Plan.objects.get()
+        r = self.client.post(reverse('plan_log_meal', args=[plan.pk]), {'v': 0, 'day': 1, 'meal': 0})
+        self.assertEqual(r.status_code, 302)
+        logs = FoodLog.objects.filter(user=self.u)
+        self.assertGreaterEqual(logs.count(), 2)
+        self.assertEqual({e.meal for e in logs}, {'breakfast'})
+        self.assertEqual(self.client.post(reverse('plan_log_meal', args=[plan.pk]), {'day': 99, 'meal': 9}).status_code, 302)
+
+    def test_seed_still_idempotent(self):
+        from .foods import load_seed
+        before = Food.objects.filter(owner=None).count()
+        Food.objects.create(owner=self.u, name='Cooked white rice', role='snack', diet='nonveg', kcal=1, protein=0,
+                            carbs=0, fat=0, serving=100)
+        load_seed()
+        self.assertEqual(Food.objects.filter(owner=None).count(), before)

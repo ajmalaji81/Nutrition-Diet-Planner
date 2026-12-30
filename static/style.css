@@ -61,3 +61,10 @@ form fieldset>div{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,m
 form fieldset>div>div>label{display:flex;gap:.6rem;align-items:center;font-weight:500;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
 form fieldset>div>div>label:has(input:checked){border-color:var(--g1);background:#f0fdf4}
 .sub{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.datenav a{font-size:1.8rem;text-decoration:none;color:var(--ink);padding:0 .8rem}
+.entry{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.5rem 0;border-top:1px solid var(--line)}
+.entry form{margin:0}.entry button.x,main .entry form button{width:auto;margin:0;background:none;border:0;color:#94a3b8;font-size:1.1rem;padding:.3rem .6rem;cursor:pointer}
+form label{font-weight:600;font-size:.9rem;display:block;margin:.4rem 0 .3rem}
+.msg{padding:.8rem 1rem;border-radius:12px;margin-bottom:1rem;font-weight:600}.msg.success{background:#ecfdf5;color:#047857}.msg.error{background:#fef2f2;color:#b91c1c}
+.logbtn,main form .logbtn{width:auto;margin:0;padding:.3rem .8rem;font-size:.85rem;border-radius:99px;background:#ecfdf5;color:#047857;border:0;cursor:pointer;font-weight:700}
+.meal .row form{margin:0}

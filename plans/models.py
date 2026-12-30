@@ -8,7 +8,9 @@ class Food(models.Model):
     ROLES = [('carb', 'Carb'), ('protein', 'Protein'), ('veg', 'Vegetable'), ('fruit', 'Fruit'), ('snack', 'Snack')]
     DIETS = [('vegan', 'Vegan'), ('veg', 'Vegetarian'), ('egg', 'Eggetarian'), ('nonveg', 'Non-vegetarian')]
 
-    name = models.CharField(max_length=100, unique=True)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.CASCADE,
+                              related_name='custom_foods', help_text='empty = built-in food')
+    name = models.CharField(max_length=100)
     role = models.CharField(max_length=10, choices=ROLES)
     diet = models.CharField(max_length=10, choices=DIETS)
     allergens = models.CharField(max_length=100, blank=True, help_text='comma separated')
@@ -18,10 +20,11 @@ class Food(models.Model):
     fat = models.FloatField()
     fiber = models.FloatField(default=0)
     serving = models.PositiveSmallIntegerField(help_text='typical serving in grams')
-    meals = models.CharField(max_length=4, help_text='b=breakfast l=lunch d=dinner s=snack')
+    meals = models.CharField(max_length=4, blank=True, help_text='b=breakfast l=lunch d=dinner s=snack')
 
     class Meta:
         ordering = ['role', 'name']
+        constraints = [models.UniqueConstraint(fields=['owner', 'name'], name='unique_food_per_owner')]
 
     def __str__(self):
         return self.name
@@ -70,3 +73,43 @@ class Plan(models.Model):
     @property
     def allergy_list(self):
         return [a for a in self.allergies.split(',') if a]
+
+
+class FoodLog(models.Model):
+    MEALS = [('breakfast', 'Breakfast'), ('lunch', 'Lunch'), ('dinner', 'Dinner'), ('snack', 'Snack')]
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='food_logs')
+    food = models.ForeignKey(Food, on_delete=models.PROTECT, related_name='logs')
+    date = models.DateField(db_index=True)
+    meal = models.CharField(max_length=10, choices=MEALS)
+    grams = models.PositiveIntegerField()
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['date', 'created']
+
+    def _scaled(self, per100):
+        return per100 * self.grams / 100
+
+    @property
+    def kcal(self):
+        return self._scaled(self.food.kcal)
+
+    @property
+    def protein(self):
+        return self._scaled(self.food.protein)
+
+    @property
+    def carbs(self):
+        return self._scaled(self.food.carbs)
+
+    @property
+    def fat(self):
+        return self._scaled(self.food.fat)
+
+    @property
+    def fiber(self):
+        return self._scaled(self.food.fiber)
+
+    def __str__(self):
+        return f'{self.user} {self.date} {self.food} {self.grams}g'
